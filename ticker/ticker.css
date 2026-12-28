@@ -1,0 +1,61 @@
+* { box-sizing:border-box }
+html, body { margin:0; width:100%; height:100%; overflow:hidden; background:transparent }
+body { color:#fff1d2; font-family:Bahnschrift, "Segoe UI", Arial, sans-serif; user-select:none }
+#banner {
+  position:absolute; inset:0 auto auto 0; height:56px; transform-origin:0 0;
+  background:linear-gradient(180deg,#223d41 0%,#132e34 34%,#10292e 68%,#142e32 100%);
+  overflow:hidden; isolation:isolate;
+}
+#banner::before, #banner::after {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:3;
+}
+#banner::before {
+  border-block:1px solid #d5ab69;
+  background:linear-gradient(transparent 3px,#cca26990 3px 4px,transparent 4px 50px,#cca26990 50px 51px,transparent 51px);
+}
+#banner::after {
+  opacity:.075; background:repeating-linear-gradient(3deg,#3b1007 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(89deg,transparent 0 2px,#ffda88 2px 3px,transparent 3px 5px);
+}
+.mast, .end { position:absolute; top:0; display:block; z-index:2 }
+.mast { left:0 }
+.end { right:0 }
+#field {
+  position:absolute; inset:5px 46px 5px 224px; overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 38px,#000 calc(100% - 34px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 38px,#000 calc(100% - 34px),transparent);
+}
+#station, .line, .tape, .lap, .entry, .quiet { display:flex; align-items:center; height:100% }
+.line, .quiet { position:absolute; inset:0; }
+.tape { width:max-content; flex:none; will-change:transform }
+.lap { justify-content:space-around; flex:none }
+.entry {
+  flex:1 0 auto; justify-content:center; padding:0 29px; white-space:nowrap; position:relative;
+  text-shadow:0 1.5px 1px #09181b; font-variant-numeric:tabular-nums;
+}
+.name { font-size:26px; font-weight:600; letter-spacing:.25px; padding-top:2px }
+.cash { font-size:27px; font-weight:700; color:#f6cb80; padding-top:2px }
+.dash { width:20px; height:2px; margin:0 13px; background:#b38550 }
+.place {
+  width:36px; height:34px; margin-right:12px; position:relative; flex:none;
+  display:grid; place-items:center; color:#f6d69d;
+  font:700 21px/1 Bahnschrift,"Segoe UI",Arial,sans-serif;
+}
+.place svg { position:absolute; inset:0; width:100%; height:100% }
+.place b { z-index:1; padding-top:2px; font-weight:700 }
+.place .top { text-shadow:none; color:#442719; padding:0 0 1px }
+.entry:first-child .cash { color:#ffe19c }
+.mark {
+  width:14px; height:18px; position:absolute; right:-7px; top:14px; color:#cfaa72;
+}
+.quiet { justify-content:center; gap:20px; font-size:23px; font-weight:500; letter-spacing:.5px; white-space:nowrap }
+.quiet span { padding-top:2px }
+.quiet svg { max-width:18%; width:143px; height:24px; flex-shrink:1; color:#d5a960 }
+.quiet svg:last-child { transform:scaleX(-1) }
+#banner.short .quiet { gap:8px; font-size:21px }
+#banner.short .mast { left:-3px; transform:scale(.88); transform-origin:left center }
+#banner.short #field { left:190px; right:22px }
+#banner.short .end { right:-24px }
+#banner.short .entry { padding-inline:23px }
+#banner.short .name, #banner.short .cash { font-size:24px }
+#banner.short .dash { width:16px; margin:0 10px }

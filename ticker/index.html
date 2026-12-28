@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Бояре · Бегущая строка</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./ticker.css">
+</head>
+<body>
+  <main id="banner" aria-label="Бояре" hidden>
+    <div id="field">
+      <div id="station"></div>
+    </div>
+    <svg class="mast" width="246" height="56" viewBox="0 0 246 56" role="img" aria-label="БОЯРЕ">
+      <defs>
+        <linearGradient id="red" x1="0" x2=".18" y1="0" y2="1">
+          <stop stop-color="#b83d33"/><stop offset=".5" stop-color="#a32625"/><stop offset="1" stop-color="#801820"/>
+        </linearGradient>
+        <linearGradient id="gold" x2=".2" y2="1">
+          <stop stop-color="#ffedac"/><stop offset=".55" stop-color="#edbc65"/><stop offset="1" stop-color="#bf7438"/>
+        </linearGradient>
+        <path id="star" d="M0-19 5-6 19-6 8.6 3.2 12 16 0 9-12 16-8.6 3.2-19-6-5-6Z"/>
+        <g id="wing" fill="url(#gold)">
+          <path d="M-31-9 -21-9 -12-1 -24-3Z M-25 0 -13 2 -12 7 -20 5Z M-19 8 -13 10 -14 14Z"/>
+        </g>
+        <g id="word" fill-rule="evenodd">
+          <path d="M0 0H21V6H7V10H14Q22 10 22 17V21Q22 28 14 28H0ZM7 16V22H13Q15 22 15 20V18Q15 16 13 16Z"/>
+          <path d="M33 0H40Q48 0 48 8V20Q48 28 40 28H33Q25 28 25 20V8Q25 0 33 0ZM34 6Q32 6 32 9V19Q32 22 34 22H39Q41 22 41 19V9Q41 6 39 6Z"/>
+          <path d="M74 0V28H67V19H64L58 28H50L57 18Q52 17 52 11V8Q52 0 61 0ZM67 6H62Q59 6 59 9V10Q59 13 62 13H67Z"/>
+          <path d="M78 0H91Q100 0 100 8V11Q100 19 91 19H85V28H78ZM85 6V13H90Q93 13 93 10V9Q93 6 90 6Z"/>
+          <path d="M103 0H123V6H110V11H121V17H110V22H123V28H103Z"/>
+        </g>
+      </defs>
+      <path d="M0 0H245L217 56H0Z" fill="#42201d"/>
+      <path d="M0 0H242L214 56H0Z" fill="url(#gold)"/>
+      <path d="M0 1H235L208 55H0Z" fill="url(#red)"/>
+      <path d="M0 5H232M0 51H209" stroke="#f0bd74" stroke-width="1.25" opacity=".8"/>
+      <path d="M225 5 202 51M235 5 212 51" stroke="#ffdda0" stroke-width="2.3" opacity=".85"/>
+      <g transform="translate(40 28)">
+        <use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+        <use href="#star" transform="translate(0 1.5)" fill="#651920" stroke="#651920" stroke-width="3"/>
+        <use href="#star" fill="url(#gold)" stroke="#ffdf91" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M0 0 0-19 5-6ZM0 0 19-6 8.6 3.2ZM0 0 12 16 0 9ZM0 0-12 16-8.6 3.2ZM0 0-19-6-5-6Z" fill="#b46b33"/>
+        <path d="M0 0 0-19-5-6ZM0 0 5-6 19-6Z" fill="#fff1b8"/>
+      </g>
+      <g transform="translate(81 14) skewX(-8)">
+        <use href="#word" y="2" fill="#61151a"/>
+        <use href="#word" fill="#fff0cb"/>
+      </g>
+    </svg>
+    <svg class="end" width="64" height="56" viewBox="0 0 64 56" aria-hidden="true">
+      <path d="M64 0H53L25 56H64Z" fill="url(#red)"/>
+      <path d="M64 5H51 M64 51H28" stroke="#ebbf82"/>
+      <path d="M50 0H44L16 56H22ZM37 0H34L6 56H9Z" fill="url(#gold)"/>
+      <path d="M58 0 30 56" stroke="#ffdb8d" stroke-width="1.6"/>
+    </svg>
+  </main>
+  <script src="./ticker.js"></script>
+</body>
+</html>

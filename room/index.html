@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Декабрьский вечер · Советский Новый год</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #10152b; }
+    img, canvas, body::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+    img { object-fit: cover; }
+    body::after {
+      content: "";
+      background: radial-gradient(ellipse at 51% 45%, #10163713 18%, #090e2846 100%);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <img id="december" src="december.png" alt="Советский Новый год. Ёлка со стеклянными игрушками слева, телевизор и кассеты справа. За окном снежный двор.">
+  <canvas aria-hidden="true"></canvas>
+  <script src="television.js"></script>
+  <script src="pines.js"></script>
+  <script src="room.js"></script>
+</body>
+</html>

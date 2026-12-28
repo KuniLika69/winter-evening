@@ -43,12 +43,52 @@
     }
     return out;
   }
+
+  // Broad vegetables stand against the back wall. The shoulders and narrow
+  // bands of glass next to the opaque label stay packed as the brine rises.
+  const back=$('back');
+  let recipe='';
+  function prepareBack(types) {
+    const hasTomato=types.some(k=>k!=='pickle'), large=types.includes('big');
+    const key=types.length?String(hasTomato)+String(large):'empty';
+    if(key===recipe) return;
+    recipe=key;
+    back.replaceChildren();
+    if(!types.length) return;
+    const tomato=hasTomato?'tomato':'pickle';
+    const big=large?'big':tomato;
+    const rows=[
+      ['pickle',115,263,-10,1.8], ['pickle',189,246,14,1.77],
+      [tomato,249,249,-9,1.55], ['pickle',351,258,23,1.92],
+      [big,318,195,-10,1.65], ['pickle',217,191,82,1.18],
+      [tomato,140,201,-15,1.19], ['pickle',83,248,14,1.49],
+      ['pickle',395,238,-12,1.39], ['garlic',376,185,19,.9],
+      ['garlic',180,177,-55,.81], ['pepper',104,187,0,1.03],
+      ['pepper',241,174,12,.87], ['pepper',117,222,22,.86],
+      ['pepper',391,280,0,.98], ['pepper',64,275,0,1.06],
+      ['pickle',177,382,-60,1.91], [tomato,281,369,-2,1.48],
+      ['pickle',342,392,31,1.82], [tomato,76,365,14,1.52],
+      [big,405,337,-21,1.32], ['garlic',75,318,-47,.88],
+      ['pepper',103,349,12,1.11], ['pepper',408,305,20,.96],
+      ['pickle',118,468,14,2], ['pickle',396,463,-10,1.7],
+      [big,189,476,10,1.65], ['pickle',241,467,-27,1.94],
+      ['pickle',315,471,-6,1.72], ['garlic',349,431,21,1.04],
+      [tomato,82,545,18,1.35], ['pickle',154,551,73,1.25],
+      ['pickle',244,541,-55,1.63], [big,332,538,13,1.62]
+    ];
+    for (const [i,[kind,x,y,angle,size]] of rows.entries()) {
+      const s=kind==='pickle' && [tomato,big].includes('pickle') ? size*.86:size;
+      node(back,'use',{href:artwork(kind,i+1),
+        transform:'translate('+x+' '+y+') rotate('+angle+') scale('+s+')'});
+    }
+    node(back,'rect',{x:50,y:148,width:382,height:466,fill:'#61720c',opacity:'.15'});
+  }
   // Estimate the space needed by each item, then find its lowest stable
   // position over the bottom of the glass or the vegetables below.
   function arrange(types) {
     const sizes={pickle:1.04,baby:.66,big:1.55,tomato:.97,garlic:.96,pepper:.94};
     const area=types.reduce((sum,k)=>sum+({pickle:1.24,baby:.54,big:2.33,tomato:1,garlic:.25,pepper:.04})[k],0);
-    const unit=min(1.38,4.72/sqrt(max(1,area)));
+    const unit=min(1.38,5.08/sqrt(max(1,area)));
     const food=[];
     for (const [i,type] of types.entries()) {
       const kind=type==='baby'?'pickle':type;
@@ -99,6 +139,7 @@
       stageTime=now+(initial?-12000:nextStage===3?1100:350);
       stage=nextStage;
     }
+    prepareBack(types);
     const contents=extras(types);
     let keep=0;
     while(keep<contents.length && pieces[keep]?.end.type===contents[keep]) keep++;
@@ -163,7 +204,10 @@
       if(stageAge>3 && age>=1440){cancelAnimationFrame(frame);frame=0;}
       return;
     }
-    const depth=level>0 ? 8+438*clamp(level) : 0;
+    const amount=clamp(level);
+    const depth=level>0 ? 8+438*amount : 0;
+    back.setAttribute('transform','translate(0 '+fix(450*(1-amount))+')');
+    back.setAttribute('opacity',fix(.96*ease(clamp((amount-.055)/.14))));
     const y=605-depth;
     const since=(now-hit)/1000;
     const pulse=since<0?0:Math.exp(-since*2.7);
@@ -192,22 +236,34 @@
     if(!depth && age>2300){cancelAnimationFrame(frame);frame=0;}
   }
 
+  const local=['localhost','127.0.0.1'].includes(location.hostname);
   const demo = new URLSearchParams(location.search).has('demo') || location.hostname==='kunilika69.github.io';
   if(demo) {
     // All preview amounts are isolated fixtures, never sent to DonateX.
+    let target=60000, goal=target;
+    if(local) {
+      const source=new EventSource('/events');
+      source.onmessage=e=>{
+        const n=JSON.parse(e.data).goal;
+        if(Number.isFinite(n) && n>0) target=n;
+      };
+    }
     const demoSteps=[[0,1900],[500,2200],[1000,2400],[1500,2400],[5000,2700],
-      [1000,2000],[3700,1800],[8000,2000],[6300,3000],[10000,7200],[10000,6200]];
+      [1000,2000],[3700,1800],['half',2000],['full',3800],[10000,7200],[10000,6200]];
     let i=0, current=0, items=[];
     function step(){
-      const [amount,delay]=demoSteps[i++%demoSteps.length];
-      if(!amount) {current=0;items=[];}
+      const [gift,delay]=demoSteps[i++%demoSteps.length];
+      if(!gift) {current=0;items=[];goal=target;}
+      if(i===2) goal=target;
+      const amount=gift==='full'?goal-current:gift==='half'?round((goal-current)/2):
+        i<=7?min(gift,Math.floor(goal/8)):gift;
       current+=amount;
       if(amount>=1000)items.push(amount===1000?'pickle':amount<5000?'tomato':'big');
-      show({current,goal:27000,items:[...items]});
+      show({current,goal,items:[...items]});
       setTimeout(step,delay);
     }
     step();
-  } else if (['localhost','127.0.0.1'].includes(location.hostname)) {
+  } else if (local) {
     const events=new EventSource('/events');
     events.onmessage=e=>{try {show(JSON.parse(e.data));}catch {}};
   }

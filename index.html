@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тихий Новый год у озера</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #101933; }
+    img, canvas, body::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+    img { object-fit: cover; }
+    body::after {
+      content: "";
+      background: radial-gradient(ellipse at 50% 48%, #10173812 15%, #080f2b29 100%);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <img id="village" src="village.png" alt="Ёлка, фонари и заснеженные домики на берегу горного озера в сумерках">
+  <canvas aria-hidden="true"></canvas>
+  <script src="scene.js"></script>
+</body>
+</html>

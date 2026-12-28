@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Бояре · Бумажное сердечко</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="./fonts/Caveat.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./fonts/MarckScript.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./heart.css">
+</head>
+<body>
+  <main id="stage" aria-label="Бояре" hidden>
+    <div id="float">
+      <div id="note">
+        <canvas id="paper" width="1200" height="1080" aria-hidden="true"></canvas>
+        <svg id="ink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 540">
+          <defs>
+            <path id="shape" d="M296 110 C256 55 194 23 132 45 C68 65 34 119 39 186 C42 261 99 341 202 422 C237 450 269 472 296 495 Q302 500 309 494 C366 447 428 407 483 350 C538 293 568 236 561 167 C553 91 498 40 431 39 C377 37 333 65 296 110 Z"/>
+            <g id="love" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M1 22C-5 15-24 0-22-12 C-20-24-5-23 0-9 C6-23 22-24 22-11 C22 1 5 16 1 22Z" stroke-width="3.1"/>
+              <path d="M-19-9Q-14-19-10-18L-18-5Q-4-22-7-15L-15 0-4-10-12 4 0-6-8 9Q13-16 14-17L-4 12 17-11 0 16 15-4 2 17" stroke-width="3.4"/>
+              <path d="M-16-15C-10-26-3-15 0-8Q14-29 21-16M3 19Q20 4 23-10" stroke-width="1.25"/>
+            </g>
+            <g id="wing" stroke-linejoin="round" fill="none" stroke="#812e24" stroke-linecap="round">
+              <path d="M-19 0Q-32-3-42-10Q-35-9-19 0 M-23 10Q-42 10-53 14 M-20 18Q-28 25-35 27" stroke-width="3.2"/>
+            </g>
+          </defs>
+          <g id="decor" aria-hidden="true">
+            <g color="#932f2b">
+              <use href="#love" transform="translate(152 95) rotate(-17) scale(.8)"/>
+              <use href="#love" transform="translate(456 93) rotate(19) scale(.74)"/>
+            </g>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#832e27">
+              <path d="M177 85Q186 57 193 80Q206 67 208 77Q211 85 191 96Q184 93 177 85Z" stroke-width="2.8" opacity=".76"/>
+              <path d="M405 79 Q406 69 415 74Q422 58 429 70Q433 78 418 91Q411 88 405 79Z" stroke-width="2.7" opacity=".76"/>
+              <path d="M117 103l-12-2 M124 90l-12-12 M137 74l-2-9 M484 98l15-3 M473 82l11-12 M459 68l2-7" stroke-width="3.5"/>
+              <path d="M191 184Q243 184 321 179Q278 181 217 189Z M341 178Q374 177 408 181Q373 179 341 181Z" stroke-width="2" fill="#822720" opacity=".85"/>
+              <path d="M211 191Q277 184 319 185M340 184L363 185" stroke-width="1.3" opacity=".67"/>
+            </g>
+            <use href="#wing" transform="translate(182 147) rotate(-7) scale(.95)"/>
+            <use href="#wing" transform="translate(419 146) rotate(6) scale(-.95 .95)"/>
+            <text id="heading" x="300" y="166" transform="rotate(-2 300 160)">Бояре</text>
+            <g stroke="#712923" fill="none" stroke-linecap="round">
+              <path d="M210 384Q231 397 266 395Q278 394 271 387Q265 384 264 391C264 398 277 403 284 402" stroke-width="2.6"/>
+              <path d="M391 382Q369 397 335 395Q323 394 330 387Q336 384 337 391C337 398 324 403 317 402" stroke-width="2.6"/>
+            </g>
+            <g id="seal" color="#962d26">
+              <use href="#love" transform="translate(301 401) rotate(7) scale(.79)"/>
+            </g>
+          </g>
+          <g id="kitten" display="none" fill="none" stroke="#572e24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path stroke-width="4.8" d="M253 333Q248 299 252 293Q257 290 277 312Q299 304 322 311Q348 284 349 297L348 332C361 349 349 375 302 374C255 376 240 353 253 333Z"/>
+            <path stroke="#95372c" stroke-width="3" d="M260 320L259 306L268 316M331 316L342 306L340 320"/>
+            <path stroke-width="4.5" d="M269 335Q276 345 283 334 M317 334Q326 346 333 334 M300 346Q296 357 289 350 M300 346Q305 357 312 349"/>
+            <path d="M294 342Q300 339 306 342L300 348Z" fill="#572e24" stroke-width="1.7"/>
+            <path d="M260 347L227 341 M261 353L226 356 M340 347L373 340 M340 353L372 356" stroke-width="2.8"/>
+            <path stroke="#9e3f31" opacity=".8" stroke-width="3.3" d="M270 346L267 352 M277 347L274 353 M324 347L321 353 M331 346L328 352"/>
+            <path stroke-width="3" d="M292 310L296 321M301 309L303 317M311 310L310 318"/>
+          </g>
+          <g id="entry" text-anchor="middle" aria-live="polite"></g>
+        </svg>
+      </div>
+    </div>
+    <svg id="air" viewBox="0 0 600 540" aria-hidden="true">
+      <g class="flutter left" color="#993526"><use href="#love" transform="translate(68 87) rotate(-22) scale(.59)"/></g>
+      <g class="flutter right" color="#a6372e"><use href="#love" transform="translate(532 104) rotate(16) scale(.72)"/></g>
+      <g class="flutter small" color="#c36951"><use href="#love" transform="translate(519 66) rotate(12) scale(.42)"/></g>
+    </svg>
+  </main>
+  <script src="./paper.js"></script>
+  <script src="./heart.js"></script>
+</body>
+</html>

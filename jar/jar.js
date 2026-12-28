@@ -256,13 +256,6 @@
   if(demo) {
     // All preview amounts are isolated fixtures, never sent to DonateX.
     let target=60000, goal=target;
-    if(local) {
-      const source=new EventSource('/events');
-      source.onmessage=e=>{
-        const n=JSON.parse(e.data).goal;
-        if(Number.isFinite(n) && n>0) target=n;
-      };
-    }
     const demoSteps=[[0,1900],[500,2200],[1000,2400],[1500,2400],[5000,2700],
       [1000,2000],[3700,1800],['half',2000],['full',3800],[10000,7200],[10000,6200]];
     let i=0, current=0, items=[];
@@ -277,7 +270,17 @@
       show({current,goal,items:[...items]});
       setTimeout(step,delay);
     }
-    step();
+    if(local) {
+      // Start the preview with the active goal, even during the first empty frame.
+      const source=new EventSource('/events');
+      source.onmessage=e=>{
+        const n=JSON.parse(e.data).goal;
+        if(!Number.isFinite(n)||n<=0)return;
+        target=n;
+        if(!i) step();
+      };
+      setTimeout(()=>{if(!i)step();},5000);
+    } else step();
   } else if (local) {
     const events=new EventSource('/events');
     events.onmessage=e=>{try {show(JSON.parse(e.data));}catch {}};

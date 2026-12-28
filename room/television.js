@@ -1,8 +1,8 @@
 // A silent New Year broadcast. The artwork, snow, and analogue signal are
 // generated locally. The caller places this 4:3 image behind the CRT glass.
-function createTelevision() {
+function createTelevision(mode) {
   const W=320, H=240, tau=Math.PI*2;
-  const {sin,cos,abs,min,max,floor}=Math;
+  const {sin,cos,abs,min,max,floor,round}=Math;
   const make=(scale=1)=>{
     const c=document.createElement('canvas');
     c.width=W*scale; c.height=H*scale;
@@ -176,9 +176,24 @@ function createTelevision() {
   const vignette=glass.createRadialGradient(160,120,46,160,120,202);
   vignette.addColorStop(0,'#12253a00'); vignette.addColorStop(.74,'#16243938'); vignette.addColorStop(1,'#0c1828b5');
   glass.fillStyle=vignette; glass.fillRect(0,0,W,H);
-  const dropouts=[[7,1.8,.73],[34,1.3,.57],[56,2.4,.85],[88,1.6,.6],[128,2.2,.81],[162,1.8,.69]];
-  return function television(ctx,seconds) {
-    const t=(seconds%180)/180, phase=t*tau, frame=floor(t*4500);
+  const portrait=document.getElementById('studio');
+  // Start, duration (seconds), channel. The set stays fully off from
+  // 10:30 to 20:30, and in all other gaps between short transmissions.
+  const schedule=[
+    [1798,27,'square'],[145,37,'sleep'],[288,21,'tea'],
+    [444,34,'play'],[606,24,'appeal'],[1230,24,'square'],
+    [1352,8,'studio'],[1460,38,'sleep'],[1640,32,'play']
+  ];
+  const preview=[
+    [59,10,'square'],[10,9,'sleep'],[20,9,'play'],
+    [30,6,'studio'],[37,9,'tea'],[47,9,'appeal']
+  ];
+  const quick=mode==='preview';
+  const period=quick?60:1800;
+  const cues=quick?preview:schedule;
+  const ease=x=>{x=max(0,min(1,x));return x*x*(3-2*x);};
+  function redSquare(seconds) {
+    const t=(seconds%180)/180, phase=t*tau;
     signal.drawImage(card.canvas,0,0,W,H);
     signal.save();
     signal.translate(cx,cy); signal.rotate(tau*3*t);
@@ -192,11 +207,56 @@ function createTelevision() {
       signal.fillStyle='#ffe2adcb';
       signal.fillRect(x-r,y-.52,2*r,1.04); signal.fillRect(x-.52,y-r,1.04,2*r);
     }
-    let hiss=0;
-    for(const [begin,duration,amount] of dropouts) {
-      const u=(t*180-begin)/duration;
-      if(u>0 && u<1) hiss=sin(Math.PI*u)**.7*amount;
+  }
+  // A brief, silent parody made from the supplied picture. Horizontal
+  // sync slips out of phase and the field breaks into drifting colour bands.
+  const split=make();
+  function studio(progress,frame) {
+    if (!portrait.naturalWidth) { redSquare(progress*8); return 0; }
+    const slip=ease((progress-.44)/.41);
+    split.drawImage(portrait,32,0,1300,1024,0,0,W,H);
+    signal.fillStyle='#192036';
+    signal.fillRect(0,0,W,H);
+    for(let y=0;y<H;y+=4) {
+      const band=floor(y/25);
+      const jerk=sin(1.7*floor(frame/4)+band*3.13);
+      const dx=round((sin(band*9.41+progress*3)*68+jerk*12+sin(frame*.6+y*.12)*3)*slip);
+      signal.drawImage(split.canvas,0,y,W,4,dx,y,W,4);
+      if(dx!==0) signal.drawImage(split.canvas,0,y,W,4,dx+(dx>0?-W:W),y,W,4);
     }
+    signal.save();
+    signal.globalCompositeOperation='screen';
+    signal.globalAlpha=.22*slip;
+    signal.drawImage(split.canvas,slip*16,0);
+    signal.drawImage(split.canvas,-slip*23,0);
+    signal.restore();
+    return .28*slip+.48*ease((progress-.78)/.18);
+  }
+  function transmit(ctx,seconds,local,duration,id) {
+    const frame=floor(seconds*25);
+    const progress=local/duration;
+    const power=ease(min(local/.69,(duration-local)/.86));
+    let hiss=.37*(1-power);
+    signal.save();
+    switch(id) {
+      case 'sleep': case 'play':
+        drawKitten(signal,local,id==='play');
+        break;
+      case 'tea': case 'appeal':
+        drawSpot(signal,quick?local*24/duration:local,id==='appeal');
+        break;
+      case 'studio':
+        hiss+=studio(progress,frame);
+        break;
+      case 'square': {
+        redSquare(seconds);
+        const dropout=(local-(quick?5:9))/1.65;
+        if(dropout>0 && dropout<1) hiss+=.73*sin(Math.PI*dropout)**.7;
+        break;
+      }
+    }
+    signal.restore();
+    hiss=min(.96,hiss);
     // Keep signal gain independent of the opacity chosen for the CRT glass.
     tube.drawImage(signal.canvas,0,0);
     const nx=(frame*153)%W, ny=(frame*77)%H;
@@ -215,5 +275,15 @@ function createTelevision() {
     tube.globalAlpha=1;
     tube.drawImage(glass.canvas,0,0);
     ctx.drawImage(tube.canvas,0,0);
+    return power;
+  }
+  return function television(ctx,elapsed) {
+    if(mode==='off') return 0;
+    const time=elapsed%period;
+    for(const [start,duration,id] of cues) {
+      const local=(time+period-start)%period;
+      if (local<duration) return transmit(ctx,time,local,duration,id);
+    }
+    return 0;
   };
 }

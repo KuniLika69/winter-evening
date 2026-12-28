@@ -9,7 +9,7 @@
   const clamp = x => min(1,max(0,x));
   const wrap = x => x-floor(x);
   const smooth = x => x*x*(3-2*x);
-  const tv = createTelevision();
+  const tv = createTelevision(new URLSearchParams(location.search).get('tv'));
   const trees = createPines();
 
   let seed = 0xdec312;
@@ -357,23 +357,24 @@
   );
   const broadcast=buffer(320,240);
   const channel=broadcast.getContext('2d');
-  function television(seconds,t) {
-    tv(channel,seconds);
+  function television(elapsed,t) {
+    const power=tv(channel,elapsed);
+    if (!power) return;
     ctx.save();
     ctx.clip(tube);
-    ctx.globalAlpha=.84;
+    ctx.globalAlpha=.88*power;
     ctx.drawImage(broadcast,1243,446,315,265);
     // Keep the room's reflections in the dark glass.
     ctx.globalCompositeOperation='lighter';
-    paint(ice,1273,512,17,66,.31);
-    paint(ice,1290,513,10,57,.1);
-    paint(gold,1516,484,20,31,.18);
-    paint(gold,1527,478,8,28,.12);
+    paint(ice,1273,512,17,66,.31*power);
+    paint(ice,1290,513,10,57,.1*power);
+    paint(gold,1516,484,20,31,.18*power);
+    paint(gold,1527,478,8,28,.12*power);
     ctx.restore();
     ctx.globalCompositeOperation='lighter';
     const flicker=.54+.14*sin(113*t)+.18*sin(197*t)+.06*cos(t*521);
-    paint(ice,1408,554,242,199,.065+.035*flicker);
-    paint(amber,1627,713,6,6,.38);
+    paint(ice,1408,554,242,199,(.065+.035*flicker)*power);
+    paint(amber,1627,713,6,6,.38*power);
     ctx.globalCompositeOperation='source-over';
   }
 
@@ -388,7 +389,8 @@
   let start;
   function frame(now) {
     if (start===undefined) start=now;
-    const seconds=((now-start)%(LOOP*1000))/1000;
+    const elapsed=((now-start)%1800000)/1000;
+    const seconds=elapsed%LOOP;
     const f=seconds/LOOP, t=f*TAU;
     ctx.globalAlpha=1;
     ctx.drawImage(picture,0,0,W,H);
@@ -403,7 +405,7 @@
     frost(t);
     ctx.restore();
     garland(t);
-    television(seconds,t);
+    television(elapsed,t);
     requestAnimationFrame(frame);
   }
 

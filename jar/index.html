@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Банка солений · на NG</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./jar.css">
+  <link rel="stylesheet" href="./jar.css?v=5">
 </head>
 <body>
-<svg viewBox="0 0 480 640" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Прогресс сбора на NG">
+<svg viewBox="0 0 480 760" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Прогресс сбора на NG">
   <defs>
     <linearGradient id="glass">
       <stop stop-color="#174949" stop-opacity=".85"/><stop offset=".025" stop-color="#41958d" stop-opacity=".66"/>
@@ -75,8 +75,25 @@
     <path id="cloth" d="M86 81 Q102 64 108 49 Q99 36 123 26 Q162 15 243 17 Q343 16 369 31 Q380 36 376 52 Q387 76 401 96 L422 131 Q409 149 385 140 Q368 158 346 144 Q324 159 293 145 Q279 153 240 147 Q207 162 178 146 Q149 156 128 144 Q104 161 89 143 Q66 146 55 129Z"/>
     <g id="bead"><circle r="11.5" fill="url(#berry)" stroke="#791922" stroke-width="1.8"/><ellipse cx="-4" cy="-5" rx="3.1" ry="1.9" fill="#fff5cb" transform="rotate(-23)"/></g>
     <g id="gleam"><path d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12" fill="#ffffef"/></g>
+    <pattern id="braid" width="16" height="10" x="-8" patternUnits="userSpaceOnUse">
+      <rect width="16" height="10" fill="#b86c32"/>
+      <path d="M0 5 Q6 5 16-2 M0 15 Q6 15 16 8" stroke="#f0bc72" stroke-width="7" fill="none"/>
+      <path d="M0 5 Q6 5 16-2 M0 15 Q6 15 16 8" stroke="#ffe8aa" stroke-width="2.6" fill="none"/>
+      <path d="M0 9 Q6 9 16 2 M0-1 Q6-1 16-8" stroke="#8c4921" stroke-width="1.7" fill="none"/>
+      <path d="M12 0V10" stroke="#713b25" stroke-opacity=".35" stroke-width="4"/>
+    </pattern>
+    <g id="hitch" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-9-11Q-17-4-10 5Q-14 16 3 12Q18 14 12 4Q17-6 7-11Z" fill="#81411e" stroke="#552c19" stroke-width="3"/>
+      <g fill="url(#twine)" stroke="#78391f" stroke-width="2">
+        <rect x="-12" y="-11" width="23" height="9.5" rx="4.7" transform="rotate(-13)"/>
+        <rect x="-13" y="-3.5" width="26" height="9.5" rx="4.7" transform="rotate(-10)"/>
+        <rect x="-10" y="5" width="22" height="8" rx="4" transform="rotate(-7)"/>
+      </g>
+      <path d="M-8-6L-1-8M-8 1L0-1M-6 8L1 7" fill="none" stroke="#fff1ba" stroke-width="2"/>
+    </g>
   </defs>
 
+  <g id="pendulum">
   <g id="vessel">
   <use href="#jar" fill="url(#glass)" stroke="#163d40" stroke-width="5.7"/>
   <use href="#jar" fill="none" stroke="url(#edge)" stroke-width="2.45"/>
@@ -152,10 +169,15 @@
   <use class="star" href="#gleam" x="75" y="195"/>
   <use class="star other" href="#gleam" x="404" y="514"/>
   </g>
+  <g id="suspension"></g>
+  </g>
+  <g id="ground"></g>
 </svg>
 <script src="./vegetables.js"></script>
-<script src="./cracks.js"></script>
-<script src="./burst.js"></script>
-<script src="./jar.js?v=4"></script>
+<script src="./rope.js?v=5"></script>
+<script src="./fallen.js?v=5"></script>
+<script src="./cracks.js?v=5"></script>
+<script src="./burst.js?v=5"></script>
+<script src="./jar.js?v=5"></script>
 </body>
 </html>

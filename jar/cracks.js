@@ -1,5 +1,6 @@
 // Fissures, beads of brine and two intermittent leaks, in 480 × 640 jar units.
-function createCracks(svg) {
+function createCracks(rig) {
+  const svg=rig.pendulum;
   const {min, max, sin, cos, PI} = Math;
   const unit = n => min(1,max(0,n));
   const ease = n => {const a=unit(n); return a*a*(3-2*a);};
@@ -13,6 +14,7 @@ function createCracks(svg) {
     visibility:'hidden','stroke-linejoin':'round','stroke-linecap':'round'});
   const cracks = node(overlay,'g');
   const wet = node(overlay,'g');
+  const drips=node(rig.ground,'g',{'pointer-events':'none',display:'none'});
   const defs = node(overlay,'defs');
   defs.innerHTML = `
     <radialGradient id="seep" cx=".28" cy=".2" r=".82">
@@ -108,13 +110,13 @@ function createCracks(svg) {
         transform:'translate('+dx+' 0)'});
     }
     const drop=node(wet,'use',{href:'#brineDrop'});
-    const falling=node(wet,'use',{href:'#brineDrop'});
-    const puddle=node(wet,'g',{opacity:.9});
+    const falling=node(drips,'use',{href:'#brineDrop'});
+    const puddle=node(drips,'g',{opacity:.9});
     node(puddle,'path',{d:'M-19 0 Q-18-6-4-6 Q4-10 20-6 Q34-4 59-5 C78-5 92 3 75 4 '+
       'Q55 6 47 8 Q31 11 22 7 Q-18 9-19 0Z',fill:'url(#pool)',stroke:'#3d4d1f','stroke-width':1.9});
     node(puddle,'path',{d:'M-12 0 Q-8-4 4-4 M9-4 L14-3 M29 5 Q42 6 53 2 M67 1 L71 1',
       stroke:'#ffffcc','stroke-width':2.4,fill:'none'});
-    const splash=node(wet,'g',{fill:'#e6ef6b',stroke:'#475522','stroke-width':1.1});
+    const splash=node(drips,'g',{fill:'#e6ef6b',stroke:'#475522','stroke-width':1.1});
     node(splash,'ellipse',{rx:10,ry:3,fill:'none',stroke:'#fffee0','stroke-width':2.8});
     for (const [dx,dy] of [[-9,-12],[4,-17],[13,-7]]) node(splash,'circle',{r:2.4,cx:dx,cy:dy});
     leaks.push({x,y,sign,stream,drop,falling,puddle,splash,delay,period});
@@ -131,6 +133,7 @@ function createCracks(svg) {
     const show=stage===1||stage===2;
     if(show!==visible) overlay.setAttribute('visibility',show?'visible':'hidden');
     visible=show;
+    drips.setAttribute('display',stage===2?'inline':'none');
     if(!show){complete=false;return;}
     const age=stage===1?ageSeconds:10;
     if(age<1 || !complete) {
@@ -146,21 +149,25 @@ function createCracks(svg) {
       const size=(.32+.14*(i%3))*sin(PI*u)**.52*ease(ageSeconds/.68);
       place(el,x+sin(u*6+i),y+h*u*u,size,size*1.07);
     }
-    for(const {x,y,sign,stream,drop,falling,puddle,splash,delay,period} of leaks) {
+    for(const leak of leaks) {
+      const {x,y,sign,stream,drop,falling,puddle,splash,delay,period}=leak;
       const t=max(0,ageSeconds-delay);
       stream.setAttribute('stroke-dashoffset',1-ease(t/1.05));
-      const time=max(0,t-1.05), cycle=time%period;
-      const fallTime=Math.sqrt((615-y)/925);
-      const fill=period-fallTime-.35;
+      const time=max(0,t-1.05);
+      const fallTime=Math.sqrt((615-y+rig.gap)/925);
+      const fill=max(1.35,period-fallTime-.35);
+      const cycle=time%(fill+fallTime+.35);
       const size=ease(min(1,cycle/fill))*1.07;
       const released=cycle>=fill;
+      if(!released||!leak.start)leak.start=rig.point(x,y+6);
+      const start=leak.start;
       const v=unit((cycle-fill)/fallTime);
       place(drop,x,y+size*5,released?.22:.22+.7*size,released?.22:.23+.96*size);
-      place(falling,x-sign*3*v,y+6+(615-y-6)*v*v,released&&v<1?.85:0,1.04+.22*v);
+      place(falling,start.x-sign*3*v,start.y+(615-start.y)*v*v,released&&v<1?.85:0,1.04+.22*v);
       const spread=ease((time-fill-fallTime+.05)/1.35);
-      place(puddle,x-sign*3,615,sign*spread,spread);
+      place(puddle,x+sign*3,615,sign*spread,spread);
       const wave=unit((cycle-fill-fallTime)/.35);
-      place(splash,x-sign*3,615,sign*(.55+wave),sin(wave*PI));
+      place(splash,start.x-sign*3,615,sign*(.55+wave),sin(wave*PI));
       splash.setAttribute('opacity',sin(wave*PI));
     }
   };

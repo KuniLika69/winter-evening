@@ -34,10 +34,11 @@
     // original label is hidden and visible only on the fallen jar fragment.
     amountText.setAttribute('font-size',25);
     const width=amountText.getComputedTextLength() || total.length*12;
-    if(width>248) amountText.setAttribute('font-size',25*248/width);
+    if(width>248) amountText.setAttribute('font-size',Math.floor(25*240/width));
   }
-  const cracks=createCracks(svg);
-  const burst=createBurst(svg);
+  const suspension=createSuspension(svg,node);
+  const cracks=createCracks(suspension);
+  const burst=createBurst(suspension);
   function artwork(kind,i) {
     const variant=i%4;
     const id='art-'+kind+'-'+variant;
@@ -184,7 +185,7 @@
   function draw(now) {
     frame=requestAnimationFrame(draw);
     const age=now-change;
-    if(now-lastDraw < (age<3900?15:stage===2?28:48)) return;
+    if(now-lastDraw < (age<3900?15:30)) return;
     lastDraw=now;
     const t=now/1000;
     const f=ease(clamp(age/1380));
@@ -211,10 +212,11 @@
 
     const stageAge=(now-stageTime)/1000;
     const visibleStage=stageAge<0?max(0,stage-1):stage;
+    const tilt=visibleStage===3?0:suspension.swing(t);
     cracks(visibleStage,max(0,stageAge),t);
     burst(visibleStage===3,stageAge,pieces);
     if(visibleStage===3) {
-      if(stageAge>3 && age>=1440){cancelAnimationFrame(frame);frame=0;}
+      if(stageAge>3.6 && age>=1440){cancelAnimationFrame(frame);frame=0;}
       return;
     }
     const amount=clamp(level);
@@ -224,12 +226,13 @@
     const y=605-depth;
     const since=(now-hit)/1000;
     const pulse=since<0?0:Math.exp(-since*2.7);
-    const bob=(1.25+10*pulse)*sin(t*3.1)+6*pulse*sin(since*17);
+    const bob=172*sin(tilt)+(1.25+10*pulse)*sin(t*3.1)+6*pulse*sin(since*17);
     const sag=min(13,depth*.34);
     const crest='M51 '+fix(y+bob)+' Q145 '+fix(y-1.6*bob-sag*.76)+' 240 '+fix(y-sag*.76)+' T429 '+fix(y-bob);
     const bottom='M51 '+fix(y+bob)+' Q234 '+fix(y+1.4*sag)+' 429 '+fix(y-bob);
     const body=crest+' L429 617H51Z';
     $('brine').setAttribute('visibility',depth>0?'visible':'hidden');
+    if(!depth && age>2300)return;
     $('body').setAttribute('d',body);
     $('wet').setAttribute('d',depth>0?body:'M0 0Z');
     $('wave').setAttribute('d',crest+' Q234 '+fix(y+1.4*sag)+' 51 '+fix(y+bob)+' Z');
@@ -246,7 +249,6 @@
       s.node.setAttribute('cy',fix(y-4*s.dy*u*(1-u)));
       s.node.setAttribute('opacity',fix(.85*sin(Math.PI*u)));
     }
-    if(!depth && age>2300){cancelAnimationFrame(frame);frame=0;}
   }
 
   const local=['localhost','127.0.0.1'].includes(location.hostname);

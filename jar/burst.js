@@ -1,6 +1,7 @@
 // The glass, the lid, the paper label and the contents have different masses
 // and landing heights. The fallen arrangement is stable across OBS reloads.
-function createBurst(svg) {
+function createBurst(rig) {
+  const svg=rig.ground;
   const {min,max,cos,sin,abs,round,PI}=Math;
   const make=(parent,tag,attributes={})=>{
     const n=document.createElementNS(svg.namespaceURI,tag);
@@ -10,13 +11,16 @@ function createBurst(svg) {
   const clamp=x=>min(1,max(0,x));
   const root=make(svg,'g',{display:'none'});
   const vessel=document.getElementById('vessel');
-  let parts=[],pool,stream,active=false;
+  let parts=[],pool,stream,cord,gap,extra,active=false;
   function launch(pieces) {
     active=true;
+    gap=rig.gap;
+    extra=min(.93,Math.sqrt(1+gap/550)-1);
     parts=[];
     root.replaceChildren();
     root.setAttribute('display','inline');
     vessel.setAttribute('display','none');
+    rig.pendulum.setAttribute('display','none');
     let seed=2798;
     const rnd=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
     pool=make(root,'g');
@@ -24,7 +28,9 @@ function createBurst(svg) {
     make(pool,'path',{d:'M-217 -4 Q-201 14 -139 10 M-101 14 l26 2 M74 18 Q106 19 131 15 M147 15 L174 13 M192 7 Q219 6 221 1',stroke:'#ffffc3','stroke-width':3.2,fill:'none'});
     stream=make(root,'ellipse',{cx:240,cy:389,rx:175,ry:216,fill:'url(#juice)'});
     function projectile(group,x,y,tx,ty,angle,turn,scale,finalScale,loft,duration,bounce) {
-      parts.push({group,x,y,tx,ty,angle,turn,scale,finalScale,loft,duration,bounce});
+      const start=rig.point(x,y);
+      parts.push({group,...start,tx,ty,angle:angle+rig.degrees,turn,scale,finalScale,
+        loft:loft+gap,duration:duration+extra,bounce});
     }
     function shard(i,front) {
       const px=i%2?421:59;
@@ -60,6 +66,7 @@ function createBurst(svg) {
       const ty=tiny?563+rnd()*44:529+(i<4?-32:0)+rnd()*35;
       projectile(group,s.x,s.y,tx,ty,s.angle,turn,s.scale,scale,365+rnd()*668,.8+rnd()*.56,tiny?54:25);
     });
+    cord=createFallenCord(make(root,'g',{id:'fallenCord'}),rig.release(),1.22+extra);
     const label=make(root,'g');
     make(label,'use',{href:'#badge',x:-240,y:-270});
     projectile(label,240,270,212,573,0,-9,1,.58,565,1.38,14);
@@ -78,13 +85,17 @@ function createBurst(svg) {
         parts=[];active=false;
         root.setAttribute('display','none');
         vessel.setAttribute('display','inline');
+        rig.pendulum.setAttribute('display','inline');
+        cord=null;
       }
       return;
     }
     if(!active) launch(pieces);
-    const spill=clamp(seconds/.63);
-    pool.setAttribute('transform','translate(240 606) scale('+Math.sqrt(spill)+' '+spill+')');
-    stream.setAttribute('transform','translate(240 '+(390+210*spill)+') scale('+(1+.25*spill)+' '+(1-spill)+') translate(-240 -389)');
+    cord(seconds);
+    const spill=clamp(seconds/(.63+extra));
+    const spread=clamp((seconds-extra)/.63);
+    pool.setAttribute('transform','translate(240 606) scale('+Math.sqrt(spread)+' '+spread+')');
+    stream.setAttribute('transform','translate(240 '+(390+210*spill-gap*(1-spill*spill))+') scale('+(1+.25*spill)+' '+(1-spill)+') translate(-240 -389)');
     stream.setAttribute('opacity',1-spill);
     for(const p of parts) {
       const u=clamp(seconds/p.duration);

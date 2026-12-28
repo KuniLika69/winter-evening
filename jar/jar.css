@@ -1,0 +1,13 @@
+html,body,svg { margin:0; width:100%; height:100%; display:block; overflow:hidden; background:transparent; }
+body { user-select:none; }
+.star { opacity:0; animation:blink 9s ease-in-out infinite; }
+.other { animation-delay:-4s; }
+@keyframes blink { 0%,12%,100% { opacity:0 } 6% { opacity:.9 } }
+#cover { transform-origin:240px 105px; }
+#cover.pop { animation:lift .94s ease-in-out; }
+@keyframes lift {
+  0%,100% {transform:translateY(0)}
+  30% {transform:translateY(-13px) rotate(1.2deg)}
+  64% {transform:translateY(-4px) rotate(-1deg)}
+  83% {transform:translateY(-7px)}
+}

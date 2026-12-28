@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Банка солений · на NG</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./jar.css">
+</head>
+<body>
+<svg viewBox="0 0 480 640" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Прогресс сбора на NG">
+  <defs>
+    <linearGradient id="glass">
+      <stop stop-color="#174949" stop-opacity=".85"/><stop offset=".025" stop-color="#41958d" stop-opacity=".66"/>
+      <stop offset=".07" stop-color="#c5ffeb" stop-opacity=".42"/><stop offset=".15" stop-color="#bffbee" stop-opacity=".18"/>
+      <stop offset=".28" stop-color="#dffffe" stop-opacity=".095"/><stop offset=".63" stop-color="#9be6d6" stop-opacity=".10"/>
+      <stop offset=".83" stop-color="#96d7c6" stop-opacity=".24"/><stop offset=".93" stop-color="#2e706f" stop-opacity=".51"/>
+      <stop offset=".98" stop-color="#9ad7ba" stop-opacity=".5"/><stop offset="1" stop-color="#205958" stop-opacity=".83"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#d8f6dd"/><stop offset=".19" stop-color="#449182"/>
+      <stop offset=".43" stop-color="#9fcdb2"/><stop offset=".91" stop-color="#3d8176"/><stop offset="1" stop-color="#e4fad5"/>
+    </linearGradient>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#92e2d4" stop-opacity=".1"/><stop offset=".28" stop-color="#184d45" stop-opacity=".68"/>
+      <stop offset=".52" stop-color="#abddbe" stop-opacity=".7"/><stop offset=".76" stop-color="#428477" stop-opacity=".77"/>
+      <stop offset="1" stop-color="#132f36" stop-opacity=".75"/>
+    </linearGradient>
+    <linearGradient id="juice" x2=".22" y2="1">
+      <stop stop-color="#e8e560" stop-opacity=".86"/><stop offset=".23" stop-color="#b9c831" stop-opacity=".83"/>
+      <stop offset=".7" stop-color="#879c20" stop-opacity=".9"/><stop offset="1" stop-color="#596f1c" stop-opacity=".99"/>
+    </linearGradient>
+    <linearGradient id="surface" x2="0" y2="1">
+      <stop stop-color="#6c881b"/><stop offset=".56" stop-color="#c6d63d"/><stop offset="1" stop-color="#fbf694"/>
+    </linearGradient>
+    <linearGradient id="sheen">
+      <stop stop-color="#234539" stop-opacity=".7"/><stop offset=".04" stop-color="#c8fbaf" stop-opacity=".2"/>
+      <stop offset=".17" stop-color="#effcae" stop-opacity=".07"/><stop offset=".38" stop-color="#ffdf4c" stop-opacity=".07"/>
+      <stop offset=".74" stop-color="#eef64d" stop-opacity=".035"/><stop offset=".93" stop-color="#3f4b0d" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#d1d76d" stop-opacity=".36"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".88" y2=".4">
+      <stop stop-color="#e3b985"/><stop offset=".085" stop-color="#f8dfa7"/>
+      <stop offset=".36" stop-color="#fff5ce"/><stop offset=".76" stop-color="#f8e6b2"/><stop offset="1" stop-color="#dec492"/>
+    </linearGradient>
+    <linearGradient id="fold">
+      <stop stop-color="#4f0e15" stop-opacity=".8"/><stop offset=".07" stop-color="#fff1d2" stop-opacity=".05"/>
+      <stop offset=".14" stop-color="#722216" stop-opacity=".6"/><stop offset=".185" stop-color="#fff5cb" stop-opacity=".12"/>
+      <stop offset=".31" stop-color="#5a1309" stop-opacity=".5"/><stop offset=".36" stop-color="#ffe4c1" stop-opacity=".11"/>
+      <stop offset=".54" stop-color="#781e0c" stop-opacity=".19"/><stop offset=".63" stop-color="#670c0d" stop-opacity=".57"/>
+      <stop offset=".68" stop-color="#fffadf" stop-opacity=".07"/><stop offset=".8" stop-color="#71211d" stop-opacity=".6"/>
+      <stop offset=".88" stop-color="#fff2bc" stop-opacity=".05"/><stop offset="1" stop-color="#732121" stop-opacity=".8"/>
+    </linearGradient>
+    <linearGradient id="twine" x2="0" y2="1">
+      <stop stop-color="#fff0ba"/><stop offset=".55" stop-color="#cd8844"/><stop offset="1" stop-color="#84522c"/>
+    </linearGradient>
+    <linearGradient id="shade" x2=".13" y2=".98">
+      <stop stop-color="#a52622"/><stop offset="1" stop-color="#711821"/>
+    </linearGradient>
+    <radialGradient id="berry" cx=".28" cy=".2" r=".89">
+      <stop stop-color="#ffad6e"/><stop offset=".25" stop-color="#ff4b37"/><stop offset=".67" stop-color="#c72020"/><stop offset="1" stop-color="#7a1822"/>
+    </radialGradient>
+    <pattern id="checks" width="31" height="31" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+      <path d="M0 0H31V31H0Z" fill="#ffe5bf"/>
+      <path d="M0 0H16V31H0Z" fill="#d32524" opacity=".63"/>
+      <path d="M0 0H31V16H0Z" fill="#bc1021" opacity=".65"/>
+      <path d="M1 0V31M14 0V31M0 1H31M0 14H31" stroke="#951322" stroke-width=".92" opacity=".4"/>
+      <path d="M3 0V31M0 3H31" stroke="#fff4e9" stroke-width=".68" opacity=".57"/>
+    </pattern>
+    <path id="jar" d="M110 72 Q95 86 103 110 L101 125 C99 142 47 144 41 198 Q35 244 39 539 C39 579 41 601 78 612 Q240 637 402 612 C438 601 441 580 441 539 Q445 234 439 197 C433 148 382 141 379 125 L377 110 Q385 87 370 72 Z"/>
+    <path id="inner" d="M114 94 L114 126 C111 155 60 150 55 203 Q51 257 53 547 C53 578 60 588 82 594 Q240 617 398 594 C420 588 427 578 427 547 Q429 238 425 203 C420 150 369 155 366 126 L366 94Z"/>
+    <clipPath id="inside"><use href="#inner"/></clipPath>
+    <clipPath id="liquid"><path id="wet"/></clipPath>
+    <path id="tag" d="M92 218 Q122 220 144 207 C175 177 303 177 336 207 Q359 220 388 218 L388 328 Q348 324 323 341 Q240 373 157 341 Q130 324 92 328Z"/>
+    <path id="cloth" d="M86 81 Q102 64 108 49 Q99 36 123 26 Q162 15 243 17 Q343 16 369 31 Q380 36 376 52 Q387 76 401 96 L422 131 Q409 149 385 140 Q368 158 346 144 Q324 159 293 145 Q279 153 240 147 Q207 162 178 146 Q149 156 128 144 Q104 161 89 143 Q66 146 55 129Z"/>
+    <g id="bead"><circle r="11.5" fill="url(#berry)" stroke="#791922" stroke-width="1.8"/><ellipse cx="-4" cy="-5" rx="3.1" ry="1.9" fill="#fff5cb" transform="rotate(-23)"/></g>
+    <g id="gleam"><path d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12" fill="#ffffef"/></g>
+  </defs>
+
+  <g id="vessel">
+  <use href="#jar" fill="url(#glass)" stroke="#163d40" stroke-width="5.7"/>
+  <use href="#jar" fill="none" stroke="url(#edge)" stroke-width="2.45"/>
+  <path d="M40 536 Q43 576 78 583 Q240 609 401 583 Q434 577 440 537 L439 564 Q441 607 397 611 Q235 633 83 611 Q38 604 40 565Z" fill="url(#base)"/>
+  <ellipse cx="240" cy="577" rx="184" ry="24" fill="#71ad95" fill-opacity=".12" stroke="#9cd8c8" stroke-opacity=".62" stroke-width="3"/>
+  <use href="#inner" fill="none" stroke="#27514b" stroke-opacity=".54" stroke-width="4"/>
+  <path d="M61 189 Q75 165 114 163 Q241 148 369 163 Q404 166 419 193 Q381 171 240 173 Q95 170 61 189" fill="#224842" opacity=".36"/>
+  <g clip-path="url(#inside)">
+    <g id="brine">
+      <path id="body" fill="url(#juice)"/>
+      <path id="wave" fill="url(#surface)" stroke="#ecf29b" stroke-width="1.6"/>
+    </g>
+    <g id="food"></g>
+    <g clip-path="url(#liquid)">
+      <rect x="50" y="115" width="380" height="495" fill="url(#sheen)"/>
+      <g id="bubbles" fill="none" stroke="#ffffc3"></g>
+      <path id="rim" fill="none" stroke="#ffffc9" stroke-width="2.8" opacity=".84"/>
+    </g>
+    <g id="splash" fill="#e1ed81" stroke="#fffbc5" stroke-width="1.5"></g>
+  </g>
+  <path d="M76 192Q78 173 121 164 Q87 184 90 208 L90 500 Q86 546 92 562 Q67 558 68 528 L68 264Z" fill="#eafff6" opacity=".22"/>
+  <path d="M77 199Q75 206 75 231 M74 247 L73 313 M73 335 L73 351 M73 421 Q70 474 73 506" stroke="#fffff8" stroke-width="7" stroke-linecap="round" fill="none" opacity=".72"/>
+  <path d="M55 223 Q49 276 53 529 Q49 588 88 594 M428 200Q432 244 429 524" stroke="#d7ffec" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".69"/>
+  <path d="M406 210Q411 328 408 532 L398 566 Q403 420 393 217Z" fill="#fffee0" opacity=".23"/>
+  <path d="M400 239V350 M406 450V494 M69 581Q79 595 123 597 M143 600L194 604 M297 610Q387 607 402 599" stroke="#f8fff6" stroke-width="4.3" stroke-linecap="round" fill="none" opacity=".72"/>
+  <path d="M48 556 Q43 597 86 605 Q240 627 398 605 Q435 600 433 555" fill="none" stroke="url(#edge)" stroke-width="3"/>
+  <g fill="none" stroke="#e8ffde" opacity=".79" stroke-width="2.6" stroke-linecap="round">
+    <path d="M362 380H385 M375 399H385 M375 418H385 M375 437H385 M362 456H385 M375 475H385 M375 494H385 M375 513H385 M362 532H385"/>
+  </g>
+
+  <g id="badge" stroke-linejoin="round">
+    <use href="#tag" transform="translate(0 6)" fill="#172f26" stroke="#1b3626" stroke-width="6" opacity=".35"/>
+    <use href="#tag" fill="url(#paper)" stroke="#59331f" stroke-width="4.3"/>
+    <use href="#tag" transform="translate(240 271) scale(.958 .926) translate(-240 -271)" fill="none" stroke="#9e2931" stroke-width="3.3"/>
+    <use href="#tag" transform="translate(240 271) scale(.929 .877) translate(-240 -271)" fill="none" stroke="#a04531" stroke-width="1.25"/>
+    <path d="M197 216Q210 211 228 214M283 216Q270 211 252 214" fill="none" stroke="#b37c3a" stroke-width="1.8"/>
+    <path d="M240 203 L243 209 250 210 245 215 246 222 240 218 234 222 235 215 230 210 237 209Z" fill="#b82b29"/>
+    <text x="237" y="270" text-anchor="middle" fill="url(#shade)" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" font-size="55"><tspan font-size="41">на </tspan>NG</text>
+    <path d="M149 298H176 M304 298H331" stroke="#ad793a" stroke-width="2.5"/>
+    <path d="M142 298 L149 294 156 298 149 302Z M324 298L331 294 338 298 331 302Z" fill="#ab6732"/>
+    <text x="240" y="312" id="percent" text-anchor="middle" fill="#23492e" font-size="42" font-weight="bold" font-family="Cambria, 'Times New Roman', serif">0%</text>
+    <rect x="162" y="322" width="156" height="10" rx="5" fill="#c6a567" stroke="#82512b" stroke-width="1.7"/>
+    <rect x="164" y="324" width="152" height="6" rx="3" fill="#f3d9a2"/>
+    <rect x="164" y="324" width="0" height="6" rx="3" fill="#46742b" id="meter"/>
+  </g>
+  <g id="cover">
+    <use href="#cloth" transform="translate(1 6)" stroke="#49231b" fill="#41151d" stroke-width="6" opacity=".42"/>
+    <use href="#cloth" fill="url(#checks)" stroke="#641f18" stroke-width="4.5" stroke-linejoin="round"/>
+    <use href="#cloth" fill="url(#fold)"/>
+    <path d="M106 52 Q221 31 375 49 Q358 26 244 24 Q131 24 106 52Z" fill="#ffe5c5" opacity=".26"/>
+    <path d="M77 130 Q100 108 114 75 L97 140 M146 79L128 143 Q144 134 146 79 M184 81L178 146 L164 140 M287 80L296 147 L304 136 M341 73 L346 143 L330 128 M370 63 L385 140 L400 130Z" fill="#610a19" opacity=".35"/>
+    <path d="M116 46 Q202 32 360 44" fill="none" stroke="#ffe0bf" stroke-width="3" opacity=".7"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M95 72 Q242 98 389 70" stroke="#663921" stroke-width="16"/>
+      <path d="M95 70 Q242 96 389 68" stroke="#d99c57" stroke-width="11"/>
+      <path d="M95 68Q238 90 389 66" stroke="#ffe2a0" stroke-width="3.5"/>
+      <path d="M95 72 Q242 98 389 70" stroke="#8e4d24" stroke-width="4" stroke-dasharray="2 7"/>
+    </g>
+    <g transform="translate(246 84)" stroke-linejoin="round" fill="none" stroke-linecap="round">
+      <path id="bow" d="M0 0 C-87 -67 -116 23 -4 5 C69 -62 111 18 2 6 C32 12 38 53 60 59 M-1 5 C-39 14 -33 46 -56 63"/>
+      <use href="#bow" stroke="#64351e" stroke-width="11"/>
+      <use href="#bow" stroke="url(#twine)" stroke-width="7.5"/>
+      <use href="#bow" stroke="#ffda91" stroke-dasharray="2 5" stroke-width="2.5"/>
+    </g>
+    <use href="#bead" x="257" y="79"/>
+    <use href="#bead" x="236" y="83"/>
+    <use href="#bead" x="248" y="97"/>
+  </g>
+  <use class="star" href="#gleam" x="75" y="195"/>
+  <use class="star other" href="#gleam" x="404" y="514"/>
+  </g>
+</svg>
+<script src="./vegetables.js"></script>
+<script src="./cracks.js"></script>
+<script src="./burst.js"></script>
+<script src="./jar.js"></script>
+</body>
+</html>

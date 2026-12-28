@@ -11,7 +11,7 @@ function createBurst(rig) {
   const clamp=x=>min(1,max(0,x));
   const root=make(svg,'g',{display:'none'});
   const vessel=document.getElementById('vessel');
-  let parts=[],pool,stream,cord,gap,extra,active=false;
+  let parts=[],pool,cord,gap,extra,active=false;
   function launch(pieces) {
     active=true;
     gap=rig.gap;
@@ -26,7 +26,7 @@ function createBurst(rig) {
     pool=make(root,'g');
     make(pool,'path',{d:'M-219 -2Q-242 -18 -193 -17 Q-181 -29 -137 -22 Q-88 -31 17 -24 Q105 -34 137 -21 Q184 -30 189 -13 C246 -13 235 12 203 11 Q156 28 97 19 Q33 32 -14 22 Q-97 29 -147 16 Q-202 24 -219 -2Z',fill:'url(#surface)',stroke:'#58671c','stroke-width':3,opacity:'.89'});
     make(pool,'path',{d:'M-217 -4 Q-201 14 -139 10 M-101 14 l26 2 M74 18 Q106 19 131 15 M147 15 L174 13 M192 7 Q219 6 221 1',stroke:'#ffffc3','stroke-width':3.2,fill:'none'});
-    stream=make(root,'ellipse',{cx:240,cy:389,rx:175,ry:216,fill:'url(#juice)'});
+    const spray=make(root,'g',{opacity:.83});
     function projectile(group,x,y,tx,ty,angle,turn,scale,finalScale,loft,duration,bounce) {
       const start=rig.point(x,y);
       parts.push({group,...start,tx,ty,angle:angle+rig.degrees,turn,scale,finalScale,
@@ -76,6 +76,16 @@ function createBurst(rig) {
       make(g,'ellipse',{rx:4,ry:7,fill:'#c8d94b',stroke:'#fffaae','stroke-width':1.8});
       projectile(g,80+320*rnd(),184+390*rnd(),6+468*rnd(),601+rnd()*21,0,270,1,.42+rnd()*.39,680+rnd()*500,.65+rnd()*.65,7);
     }
+    // Let the brine separate into trails on its way down to the puddle.
+    for(let i=0;i<28;i++) {
+      const g=make(spray,'g');
+      const x=75+330*rnd(), y=182+387*rnd(), size=.55+1.15*rnd();
+      const tx=clamp((x-25+135*(rnd()-.5))/430)*426+27;
+      make(g,'path',{d:'M0-29 C-2-8-12-5-10 7 C-8 22 10 18 10 6 C10-3 2-8 0-29Z',
+        fill:'url(#juice)',stroke:'#707b24','stroke-width':1.4});
+      make(g,'path',{d:'M-3 -3 Q-9 5 -4 9',fill:'none',stroke:'#ffffbf','stroke-width':2.6,'stroke-linecap':'round'});
+      projectile(g,x,y,tx,607,(x-tx)*.44,0,size,0,640-y,.16+Math.sqrt((605-y)/1100),0);
+    }
   }
 
   return function burst(broken,seconds,pieces) {
@@ -92,11 +102,8 @@ function createBurst(rig) {
     }
     if(!active) launch(pieces);
     cord(seconds);
-    const spill=clamp(seconds/(.63+extra));
-    const spread=clamp((seconds-extra)/.63);
+    const spread=clamp((seconds-extra-.23)/.55);
     pool.setAttribute('transform','translate(240 606) scale('+Math.sqrt(spread)+' '+spread+')');
-    stream.setAttribute('transform','translate(240 '+(390+210*spill-gap*(1-spill*spill))+') scale('+(1+.25*spill)+' '+(1-spill)+') translate(-240 -389)');
-    stream.setAttribute('opacity',1-spill);
     for(const p of parts) {
       const u=clamp(seconds/p.duration);
       const rebound=max(0,seconds-p.duration);

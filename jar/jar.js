@@ -24,6 +24,18 @@
     dx:(i%2?-1:1)*(41+random()*94),dy:42+random()*83
   }));
   const svg=document.querySelector('svg');
+  const rubles=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+  const amountText=$('amount');
+  function showAmount(current,goal) {
+    const total=rubles.format(current)+' / '+rubles.format(goal)+' ₽';
+    amountText.textContent=total;
+    svg.setAttribute('aria-label','Сбор на NG, '+total);
+    // Fit long totals and kopecks inside the inner border, even when the
+    // original label is hidden and visible only on the fallen jar fragment.
+    amountText.setAttribute('font-size',25);
+    const width=amountText.getComputedTextLength() || total.length*12;
+    if(width>248) amountText.setAttribute('font-size',25*248/width);
+  }
   const cracks=createCracks(svg);
   const burst=createBurst(svg);
   function artwork(kind,i) {
@@ -127,6 +139,7 @@
     const types=next.items.filter(k=>['pickle','tomato','big'].includes(k)).slice(-64);
     if(state && state.current===next.current && state.goal===next.goal &&
        state.items.join()===types.join()) return;
+    showAmount(next.current,next.goal);
     const initial=!state;
     const now=performance.now();
     change=now;

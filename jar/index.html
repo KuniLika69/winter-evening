@@ -71,7 +71,7 @@
     <path id="inner" d="M114 94 L114 126 C111 155 60 150 55 203 Q51 257 53 547 C53 578 60 588 82 594 Q240 617 398 594 C420 588 427 578 427 547 Q429 238 425 203 C420 150 369 155 366 126 L366 94Z"/>
     <clipPath id="inside"><use href="#inner"/></clipPath>
     <clipPath id="liquid"><path id="wet"/></clipPath>
-    <path id="tag" d="M92 218 Q122 220 144 207 C175 177 303 177 336 207 Q359 220 388 218 L388 328 Q348 324 323 341 Q240 373 157 341 Q130 324 92 328Z"/>
+    <path id="tag" d="M92 218 Q122 220 144 207 C175 177 303 177 336 207 Q359 220 388 218 L388 340 Q348 336 323 353 Q240 385 157 353 Q130 336 92 340Z"/>
     <path id="cloth" d="M86 81 Q102 64 108 49 Q99 36 123 26 Q162 15 243 17 Q343 16 369 31 Q380 36 376 52 Q387 76 401 96 L422 131 Q409 149 385 140 Q368 158 346 144 Q324 159 293 145 Q279 153 240 147 Q207 162 178 146 Q149 156 128 144 Q104 161 89 143 Q66 146 55 129Z"/>
     <g id="bead"><circle r="11.5" fill="url(#berry)" stroke="#791922" stroke-width="1.8"/><ellipse cx="-4" cy="-5" rx="3.1" ry="1.9" fill="#fff5cb" transform="rotate(-23)"/></g>
     <g id="gleam"><path d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12" fill="#ffffef"/></g>
@@ -113,15 +113,18 @@
     <use href="#tag" fill="url(#paper)" stroke="#59331f" stroke-width="4.3"/>
     <use href="#tag" transform="translate(240 271) scale(.958 .926) translate(-240 -271)" fill="none" stroke="#9e2931" stroke-width="3.3"/>
     <use href="#tag" transform="translate(240 271) scale(.929 .877) translate(-240 -271)" fill="none" stroke="#a04531" stroke-width="1.25"/>
-    <path d="M197 216Q210 211 228 214M283 216Q270 211 252 214" fill="none" stroke="#b37c3a" stroke-width="1.8"/>
-    <path d="M240 203 L243 209 250 210 245 215 246 222 240 218 234 222 235 215 230 210 237 209Z" fill="#b82b29"/>
-    <text x="237" y="270" text-anchor="middle" fill="url(#shade)" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" font-size="55"><tspan font-size="41">на </tspan>NG</text>
-    <path d="M149 298H176 M304 298H331" stroke="#ad793a" stroke-width="2.5"/>
-    <path d="M142 298 L149 294 156 298 149 302Z M324 298L331 294 338 298 331 302Z" fill="#ab6732"/>
-    <text x="240" y="312" id="percent" text-anchor="middle" fill="#23492e" font-size="42" font-weight="bold" font-family="Cambria, 'Times New Roman', serif">0%</text>
-    <rect x="162" y="322" width="156" height="10" rx="5" fill="#c6a567" stroke="#82512b" stroke-width="1.7"/>
-    <rect x="164" y="324" width="152" height="6" rx="3" fill="#f3d9a2"/>
-    <rect x="164" y="324" width="0" height="6" rx="3" fill="#46742b" id="meter"/>
+    <path d="M197 213Q210 208 228 211M283 213Q270 208 252 211" fill="none" stroke="#b37c3a" stroke-width="1.8"/>
+    <path d="M240 200 L243 206 250 207 245 212 246 219 240 215 234 219 235 212 230 207 237 206Z" fill="#b82b29"/>
+    <text x="237" y="260" text-anchor="middle" fill="url(#shade)" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="bold" font-size="49"><tspan font-size="37">на </tspan>NG</text>
+    <path d="M149 284H176 M304 284H331" stroke="#ad793a" stroke-width="2.5"/>
+    <path d="M142 284 L149 280 156 284 149 288Z M324 284L331 280 338 284 331 288Z" fill="#ab6732"/>
+    <g text-anchor="middle" font-weight="bold" font-family="Cambria, 'Times New Roman', serif">
+      <text x="240" y="297" id="percent" fill="#23492e" font-size="39">0%</text>
+      <text x="240" y="324" id="amount" fill="#65311e" font-size="25">— / — ₽</text>
+    </g>
+    <rect x="162" y="333" width="156" height="10" rx="5" fill="#c6a567" stroke="#82512b" stroke-width="1.7"/>
+    <rect x="164" y="335" width="152" height="6" rx="3" fill="#f3d9a2"/>
+    <rect x="164" y="335" width="0" height="6" rx="3" fill="#46742b" id="meter"/>
   </g>
   <g id="cover">
     <use href="#cloth" transform="translate(1 6)" stroke="#49231b" fill="#41151d" stroke-width="6" opacity=".42"/>
@@ -153,6 +156,6 @@
 <script src="./vegetables.js"></script>
 <script src="./cracks.js"></script>
 <script src="./burst.js"></script>
-<script src="./jar.js?v=3"></script>
+<script src="./jar.js?v=4"></script>
 </body>
 </html>
